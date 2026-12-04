@@ -1,0 +1,51 @@
+<section class="animate-fade-in">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+      <h1 class="font-display text-2xl font-extrabold">Inventory</h1>
+      <p class="text-tx2 text-[13.5px] mt-1"><span id="inventory-count">0</span> items &bull; <span id="inventory-value">KES 0</span> stock value &bull; <span id="inventory-low">0</span> low stock</p>
+    </div>
+    <button data-act="open-modal" data-target="modal-add-inventory" class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>
+      Add Item
+    </button>
+  </div>
+
+  <div class="flex flex-wrap gap-2.5 mb-4">
+    <div class="flex items-center gap-2 bg-bg2 border border-line rounded-lg px-3 py-2 flex-1 min-w-[200px]">
+      <svg class="w-4 h-4 text-tx3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="inventory-search" data-change="inventory-filter" type="search" placeholder="Search SKU, name..." class="bg-transparent outline-none w-full text-[13.5px] placeholder:text-tx3">
+    </div>
+    <select id="inventory-filter-status" data-change="inventory-filter" class="bg-bg2 border border-line rounded-lg px-3 py-2 text-[13.5px] outline-none">
+      <option value="">All stock levels</option>
+      <option value="in_stock">In Stock</option>
+      <option value="low_stock">Low Stock</option>
+      <option value="out_of_stock">Out of Stock</option>
+    </select>
+  </div>
+
+  <div id="inventory-loading" class="bg-bg2 border border-line rounded-xl p-8 text-center text-[13px] text-tx3">Loading inventory...</div>
+
+  <div id="inventory-empty" class="hidden bg-bg2 border border-line rounded-xl p-8 text-center">
+    <div class="font-bold mb-1">No items found</div>
+    <div class="text-[13px] text-tx3 mb-4">Add an inventory item to see it here.</div>
+    <button data-act="open-modal" data-target="modal-add-inventory" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent text-white">Add Item</button>
+  </div>
+
+  <div id="inventory-table-wrap" class="hidden bg-bg2 border border-line rounded-xl overflow-x-auto">
+    <table class="w-full text-left text-[13px] min-w-[820px]">
+      <thead class="text-xs text-tx3 bg-bg3">
+        <tr>
+          <th class="px-3.5 py-2.5 font-semibold">Item</th>
+          <th class="px-3.5 py-2.5 font-semibold">SKU</th>
+          <th class="px-3.5 py-2.5 font-semibold">Unit Cost</th>
+          <th class="px-3.5 py-2.5 font-semibold">Quantity</th>
+          <th class="px-3.5 py-2.5 font-semibold">Reorder At</th>
+          <th class="px-3.5 py-2.5 font-semibold">Stock Value</th>
+          <th class="px-3.5 py-2.5 font-semibold">Status</th>
+          <th class="px-3.5 py-2.5 font-semibold text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventory-tbody"></tbody>
+    </table>
+  </div>
+</section>

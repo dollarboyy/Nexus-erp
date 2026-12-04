@@ -1,0 +1,29 @@
+<section class="animate-fade-in">
+  <div class="mb-5">
+    <h1 class="font-display text-2xl font-extrabold">Reports</h1>
+    <p class="text-tx2 text-[13.5px] mt-1">Computed from your real data — Leads, Customers, Quotes, Orders, Invoices, Payments, Employees, Inventory.</p>
+  </div>
+
+  <div id="reports-demo-note" class="hidden bg-bg2 border border-line rounded-xl p-4 text-[13px] text-tx2 mb-4">DEMO mode — connect Supabase to see live reports. Reports never show fake numbers.</div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Total Collected</div><div id="rep-collected" class="font-display text-[26px] font-extrabold leading-none text-ok">—</div><div class="text-xs text-tx3 mt-1.5">From Payments</div></div>
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Outstanding Invoices</div><div id="rep-outstanding" class="font-display text-[26px] font-extrabold leading-none text-bad">—</div><div class="text-xs text-tx3 mt-1.5">Unpaid + Overdue</div></div>
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Orders Value</div><div id="rep-orders" class="font-display text-[26px] font-extrabold leading-none">—</div><div id="rep-orders-count" class="text-xs text-tx3 mt-1.5">—</div></div>
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Quotes Value</div><div id="rep-quotes" class="font-display text-[26px] font-extrabold leading-none">—</div><div id="rep-quotes-count" class="text-xs text-tx3 mt-1.5">—</div></div>
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Total Leads</div><div id="rep-leads" class="font-display text-[22px] font-extrabold leading-none">—</div></div>
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Active Customers</div><div id="rep-customers" class="font-display text-[22px] font-extrabold leading-none">—</div></div>
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Active Employees</div><div id="rep-employees" class="font-display text-[22px] font-extrabold leading-none">—</div></div>
+    <div class="bg-bg2 border border-line rounded-xl px-5 py-[18px]"><div class="text-xs text-tx2 font-medium mb-2">Stock Value</div><div id="rep-stock" class="font-display text-[22px] font-extrabold leading-none">—</div></div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="bg-bg2 border border-line rounded-xl p-5"><div class="text-xs font-semibold tracking-wide uppercase text-tx3 mb-3">Payments by Method</div><div id="rep-payments-by-method"></div></div>
+    <div class="bg-bg2 border border-line rounded-xl p-5"><div class="text-xs font-semibold tracking-wide uppercase text-tx3 mb-3">Invoices by Status</div><div id="rep-invoices-by-status"></div></div>
+    <div class="bg-bg2 border border-line rounded-xl p-5"><div class="text-xs font-semibold tracking-wide uppercase text-tx3 mb-3">Leads by Stage</div><div id="rep-leads-by-stage"></div></div>
+    <div class="bg-bg2 border border-line rounded-xl p-5"><div class="text-xs font-semibold tracking-wide uppercase text-tx3 mb-3">Orders by Status</div><div id="rep-orders-by-status"></div></div>
+  </div>
+</section>

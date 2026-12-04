@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  // Tailwind theme: every color points at a CSS variable, so dark/light needs no dark: prefixes.
   tailwind.config = { theme: { extend: {
     colors: {
       bg:'var(--bg)', bg2:'var(--bg2)', bg3:'var(--bg3)', bg4:'var(--bg4)',
@@ -23,10 +22,11 @@
     animation: { 'fade-in':'fadeIn .2s ease-out' }
   } } };
 </script>
-<!-- The ONLY raw CSS: design tokens (dark default, light override). -->
 <style>
   :root{--bg:#0a0c10;--bg2:#0f1318;--bg3:#161c24;--bg4:#1e2633;--border:#232d3d;--border2:#2a3649;--text:#e8edf5;--text2:#8fa3bc;--text3:#4d6280;--accent:#3b82f6;--accent2:#1d4ed8;--accent-glow:rgba(59,130,246,.15);--green:#10b981;--green-bg:rgba(16,185,129,.1);--red:#ef4444;--red-bg:rgba(239,68,68,.1);--yellow:#f59e0b;--yellow-bg:rgba(245,158,11,.1);--purple:#8b5cf6;--purple-bg:rgba(139,92,246,.1)}
   html.light{--bg:#f0f4f8;--bg2:#fff;--bg3:#f8fafc;--bg4:#e2e8f0;--border:#dde3ec;--border2:#c8d3e0;--text:#0f172a;--text2:#475569;--text3:#94a3b8;--accent-glow:rgba(59,130,246,.08);--green-bg:rgba(16,185,129,.08);--red-bg:rgba(239,68,68,.08);--yellow-bg:rgba(245,158,11,.08);--purple-bg:rgba(139,92,246,.08)}
+  .icon{width:18px;height:18px;flex:none}
+  .icon-sm{width:16px;height:16px;flex:none}
 </style>
 <script>if(localStorage.getItem('nexus-theme')==='light')document.documentElement.classList.add('light')</script>
 </head>
@@ -40,13 +40,19 @@
       <h2 class="font-display text-[22px] font-extrabold">NEX<span class="text-accent">US</span> ERP</h2>
       <p class="text-[13px] text-tx3 mt-1">Enterprise Resource Platform — Secure Login</p>
     </div>
-    <div id="login-error" class="hidden bg-bad-bg text-bad rounded-lg px-3.5 py-2.5 text-[13px] mb-3.5">⚠ Invalid email or password. Please try again.</div>
+    <div id="login-error" class="hidden bg-bad-bg text-bad rounded-lg px-3.5 py-2.5 text-[13px] mb-3.5 flex items-center gap-2">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+      <span>Invalid email or password. Please try again.</span>
+    </div>
     <label class="block text-xs font-semibold text-tx2 mb-1.5">Email Address</label>
     <input id="login-email" type="email" autocomplete="username" class="w-full mb-3 bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="you@company.com">
     <label class="block text-xs font-semibold text-tx2 mb-1.5">Password</label>
-    <input id="login-pwd" type="password" autocomplete="current-password" class="w-full mb-5 bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="••••••••">
+    <input id="login-pwd" type="password" autocomplete="current-password" class="w-full mb-5 bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="Enter your password">
     <button class="w-full py-3 rounded-lg bg-accent hover:bg-accent2 text-white text-[15px] font-semibold transition">Sign In to NEXUS ERP</button>
-    <p class="text-center mt-5 text-xs text-tx3">🔒 Secured by Supabase Auth · TLS 1.3</p>
+    <p class="text-center mt-5 text-xs text-tx3 flex items-center justify-center gap-1.5">
+      <img src="https://cdn.simpleicons.org/supabase/3ECF8E" alt="Supabase" class="w-3.5 h-3.5">
+      <span>Secured by Supabase Auth</span>
+    </p>
   </form>
 </div>
 
@@ -62,21 +68,36 @@
     <div id="nav" class="flex-1 overflow-y-auto px-3 py-2"></div>
     <div class="p-3 border-t border-line">
       <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-bg3">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-violet flex items-center justify-center font-bold text-[13px] text-white">EM</div>
-        <div class="flex-1 min-w-0"><div class="text-[13px] font-semibold truncate">Elijah Mecha</div><div class="text-[11px] text-tx3">Super Admin</div></div>
-        <button data-act="logout" title="Sign out" class="text-tx3 hover:text-bad">⎋</button>
+        <div id="sidebar-user-initials" class="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-violet flex items-center justify-center font-bold text-[13px] text-white">--</div>
+        <div class="flex-1 min-w-0"><div id="sidebar-user-name" class="text-[13px] font-semibold truncate">Not signed in</div><div id="sidebar-user-role" class="text-[11px] text-tx3">—</div></div>
+        <button data-act="logout" title="Sign out" class="text-tx3 hover:text-bad">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
       </div>
     </div>
   </nav>
 
   <div class="flex-1 md:ml-60 flex flex-col min-w-0">
     <header class="h-[60px] bg-bg2 border-b border-line flex items-center gap-3 md:gap-4 px-3.5 md:px-6 sticky top-0 z-50">
-      <button data-act="toggle-sidebar" class="md:hidden w-9 h-9 rounded-lg bg-bg3 border border-line text-tx2">☰</button>
+      <button data-act="toggle-sidebar" class="md:hidden w-9 h-9 rounded-lg bg-bg3 border border-line text-tx2 flex items-center justify-center" aria-label="Toggle menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <span id="topbar-title" class="text-base font-bold flex-1">Dashboard</span>
-      <div class="hidden md:flex items-center w-[220px] h-9 px-3 rounded-lg bg-bg3 border border-line text-[13px] text-tx2">🔍&nbsp; Search anything…</div>
-      <button id="theme-btn" data-act="toggle-theme" title="Toggle theme" class="w-9 h-9 rounded-lg bg-bg3 border border-line hover:border-accent">🌙</button>
-      <button data-act="toggle-notif" class="relative w-9 h-9 rounded-lg bg-bg3 border border-line text-tx2 hover:border-accent hover:text-accent">🔔<span class="absolute top-1.5 right-1.5 w-[7px] h-[7px] rounded-full bg-bad"></span></button>
-      <button data-act="open-modal" data-target="modal-add-lead" class="w-9 h-9 rounded-lg bg-bg3 border border-line text-tx2 hover:border-accent hover:text-accent">＋</button>
+      <div class="hidden md:flex items-center w-[220px] h-9 px-3 rounded-lg bg-bg3 border border-line text-[13px] text-tx2 gap-2">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search" type="search" placeholder="Search anything..." class="bg-transparent outline-none w-full text-tx placeholder:text-tx3">
+      </div>
+      <button id="theme-btn" data-act="toggle-theme" title="Toggle theme" class="w-9 h-9 rounded-lg bg-bg3 border border-line hover:border-accent flex items-center justify-center text-tx2">
+        <svg id="theme-icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg id="theme-icon-sun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button data-act="toggle-notif" class="relative w-9 h-9 rounded-lg bg-bg3 border border-line text-tx2 hover:border-accent hover:text-accent flex items-center justify-center" aria-label="Notifications">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span id="notif-dot" class="absolute top-1.5 right-1.5 w-[7px] h-[7px] rounded-full bg-bad"></span>
+      </button>
+      <button id="header-quick-add" data-act="quick-add" class="w-9 h-9 rounded-lg bg-bg3 border border-line text-tx2 hover:border-accent hover:text-accent flex items-center justify-center" title="Quick add">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>
+      </button>
     </header>
     <main id="content" class="flex-1 p-4 md:p-6"></main>
   </div>
@@ -84,14 +105,13 @@
 
 <div id="notif-panel" class="hidden fixed top-[60px] right-4 z-[200] w-[340px] max-w-[92vw] bg-bg2 border border-line2 rounded-xl shadow-2xl animate-fade-in">
   <div class="px-4 py-3.5 border-b border-line text-sm font-bold">Notifications</div>
-  <div class="px-4 py-3 border-b border-line text-[13px] text-tx2"><strong class="text-tx">Payment received</strong> — Safaricom Ltd paid $18,400</div>
-  <div class="px-4 py-3 border-b border-line text-[13px] text-tx2"><strong class="text-tx">Leave request pending</strong> — Grace Otieno, 3 days</div>
-  <div class="px-4 py-3 text-[13px] text-tx2"><strong class="text-tx">Overdue invoice</strong> — Bamburi Cement, 91 days</div>
+  <div id="notif-list"></div>
+  <div id="notif-empty" class="px-4 py-6 text-center text-[13px] text-tx3">No notifications yet.</div>
 </div>
 
 <div id="modals"></div>
 <div id="toasts" class="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2"></div>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="./main.js"></script>
 </body>
 </html>

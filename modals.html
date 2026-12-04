@@ -10,7 +10,7 @@
       <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Source</label><select name="source" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] text-tx outline-none focus:border-accent"><option>Web Form</option><option>Referral</option><option>Cold Call</option><option>LinkedIn</option></select></div>
       <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Assign To</label><select name="assigned_to" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] text-tx outline-none focus:border-accent"><option>James Mwangi</option><option>Amina Hassan</option><option>Brian Ochieng</option></select></div>
     </div>
-    <label class="block text-xs font-semibold text-tx2 mb-1.5">Notes</label><textarea name="notes" rows="2" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] text-tx outline-none focus:border-accent" placeholder="Initial conversation notes…"></textarea>
+    <label class="block text-xs font-semibold text-tx2 mb-1.5">Notes</label><textarea name="notes" rows="2" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] text-tx outline-none focus:border-accent" placeholder="Initial conversation notes..."></textarea>
     <div class="flex gap-2.5 justify-end mt-5">
       <button type="button" data-act="close-modal" data-target="modal-add-lead" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
       <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Lead</button>
@@ -33,8 +33,155 @@
     <div id="ld-notes" class="bg-bg3 border border-line rounded-lg p-3 text-[13.5px] text-tx2 min-h-[60px]"></div>
     <div class="flex gap-2.5 justify-end mt-5">
       <button data-act="close-modal" data-target="modal-lead-detail" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Close</button>
-      <button id="ld-convert-btn" data-act="lead-convert" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">🎯 Convert to Customer</button>
+      <button id="ld-convert-btn" data-act="lead-convert" class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        Convert to Customer
+      </button>
     </div>
   </div>
+</div>
+<!-- Add Customer -->
+<div id="modal-add-customer" data-modal class="fixed inset-0 z-[1000] bg-black/70 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity [&.open]:opacity-100 [&.open]:pointer-events-auto">
+  <form data-submit="customer-save" class="bg-bg2 border border-line2 rounded-2xl p-7 w-full max-w-[520px]">
+    <div class="font-display text-xl font-extrabold mb-5">New Customer</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Customer / Company Name</label><input name="name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="Acme Corporation" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Contact Person</label><input name="contact_name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="John Doe"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Email</label><input name="email" type="email" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="john@acme.com"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Phone</label><input name="phone" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="+254 700 000 000"></div>
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-tx2 mb-1.5">Status</label><select name="status" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"><option value="active">Active</option><option value="prospect">Prospect</option><option value="inactive">Inactive</option></select></div>
+    </div>
+    <div class="flex gap-2.5 justify-end mt-5">
+      <button type="button" data-act="close-modal" data-target="modal-add-customer" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
+      <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Customer</button>
+    </div>
+  </form>
+</div>
+<!-- Add Quote -->
+<div id="modal-add-quote" data-modal class="fixed inset-0 z-[1000] bg-black/70 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity [&.open]:opacity-100 [&.open]:pointer-events-auto">
+  <form data-submit="quote-save" class="bg-bg2 border border-line2 rounded-2xl p-7 w-full max-w-[600px] max-h-[85vh] overflow-y-auto">
+    <div class="font-display text-xl font-extrabold mb-5">New Quote</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Customer Name</label><input name="customer_name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="Safari Tech Ltd" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Status</label><select name="status" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"><option value="draft">Draft</option><option value="sent">Sent</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select></div>
+    </div>
+    <div class="flex items-center justify-between mb-2">
+      <label class="text-xs font-semibold text-tx2">Line Items</label>
+      <button type="button" data-act="quote-add-item" class="text-xs font-semibold text-accent hover:underline">+ Add Item</button>
+    </div>
+    <div id="quote-items" class="flex flex-col gap-2 mb-3">
+      <div class="grid grid-cols-[1fr_64px_110px_28px] gap-2">
+        <input name="item-desc" placeholder="Description" class="bg-bg3 border border-line rounded-lg px-3 py-2 text-[13px] outline-none focus:border-accent">
+        <input name="item-qty" type="number" min="1" value="1" data-change="quote-recalc" class="bg-bg3 border border-line rounded-lg px-2 py-2 text-[13px] outline-none focus:border-accent">
+        <input name="item-price" type="number" min="0" value="0" data-change="quote-recalc" placeholder="Price (KES)" class="bg-bg3 border border-line rounded-lg px-2 py-2 text-[13px] outline-none focus:border-accent">
+        <button type="button" data-act="quote-remove-item" class="text-tx3 hover:text-bad text-lg leading-none">&times;</button>
+      </div>
+    </div>
+    <div class="flex justify-between py-3 border-t border-line text-[13.5px]"><span class="text-tx2">Total</span><span id="quote-total-preview" class="font-mono font-bold">KES 0</span></div>
+    <div class="flex gap-2.5 justify-end mt-4">
+      <button type="button" data-act="close-modal" data-target="modal-add-quote" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
+      <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Quote</button>
+    </div>
+  </form>
+</div>
+<!-- Add Order -->
+<div id="modal-add-order" data-modal class="fixed inset-0 z-[1000] bg-black/70 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity [&.open]:opacity-100 [&.open]:pointer-events-auto">
+  <form data-submit="order-save" class="bg-bg2 border border-line2 rounded-2xl p-7 w-full max-w-[600px] max-h-[85vh] overflow-y-auto">
+    <div class="font-display text-xl font-extrabold mb-5">New Sales Order</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Customer Name</label><input name="customer_name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="Safari Tech Ltd" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Status</label><select name="status" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option></select></div>
+    </div>
+    <div class="flex items-center justify-between mb-2">
+      <label class="text-xs font-semibold text-tx2">Line Items</label>
+      <button type="button" data-act="order-add-item" class="text-xs font-semibold text-accent hover:underline">+ Add Item</button>
+    </div>
+    <div id="order-items" class="flex flex-col gap-2 mb-3">
+      <div class="grid grid-cols-[1fr_64px_110px_28px] gap-2">
+        <input name="item-desc" placeholder="Description" class="bg-bg3 border border-line rounded-lg px-3 py-2 text-[13px] outline-none focus:border-accent">
+        <input name="item-qty" type="number" min="1" value="1" data-change="order-recalc" class="bg-bg3 border border-line rounded-lg px-2 py-2 text-[13px] outline-none focus:border-accent">
+        <input name="item-price" type="number" min="0" value="0" data-change="order-recalc" placeholder="Price (KES)" class="bg-bg3 border border-line rounded-lg px-2 py-2 text-[13px] outline-none focus:border-accent">
+        <button type="button" data-act="order-remove-item" class="text-tx3 hover:text-bad text-lg leading-none">&times;</button>
+      </div>
+    </div>
+    <div class="flex justify-between py-3 border-t border-line text-[13.5px]"><span class="text-tx2">Total</span><span id="order-total-preview" class="font-mono font-bold">KES 0</span></div>
+    <div class="flex gap-2.5 justify-end mt-4">
+      <button type="button" data-act="close-modal" data-target="modal-add-order" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
+      <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Order</button>
+    </div>
+  </form>
+</div>
+<!-- Add Invoice -->
+<div id="modal-add-invoice" data-modal class="fixed inset-0 z-[1000] bg-black/70 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity [&.open]:opacity-100 [&.open]:pointer-events-auto">
+  <form data-submit="invoice-save" class="bg-bg2 border border-line2 rounded-2xl p-7 w-full max-w-[520px]">
+    <div class="font-display text-xl font-extrabold mb-5">New Invoice</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Customer Name</label><input name="customer_name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="Safari Tech Ltd" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Order No (optional)</label><input name="order_no" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="SO-2002"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Amount (KES)</label><input name="amount" type="number" min="1" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="250000" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Due Date</label><input name="due_date" type="date" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"></div>
+    </div>
+    <p class="text-xs text-tx3">Due date defaults to 14 days from today if left empty.</p>
+    <div class="flex gap-2.5 justify-end mt-5">
+      <button type="button" data-act="close-modal" data-target="modal-add-invoice" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
+      <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Invoice</button>
+    </div>
+  </form>
+</div>
+<!-- Add Payment -->
+<div id="modal-add-payment" data-modal class="fixed inset-0 z-[1000] bg-black/70 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity [&.open]:opacity-100 [&.open]:pointer-events-auto">
+  <form data-submit="payment-save" class="bg-bg2 border border-line2 rounded-2xl p-7 w-full max-w-[520px]">
+    <div class="font-display text-xl font-extrabold mb-5">Record Payment</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Customer Name</label><input name="customer_name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="Safari Tech Ltd" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Invoice No (optional)</label><input name="invoice_no" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="INV-3002"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Amount (KES)</label><input name="amount" type="number" min="1" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="100000" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Method</label><select name="method" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"><option>M-Pesa</option><option>Bank Transfer</option><option>Cash</option><option>Card</option></select></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Reference / Code</label><input name="reference" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="QK7X9AB12C"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Payment Date</label><input name="payment_date" type="date" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"></div>
+    </div>
+    <div class="flex gap-2.5 justify-end mt-5">
+      <button type="button" data-act="close-modal" data-target="modal-add-payment" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
+      <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Payment</button>
+    </div>
+  </form>
+</div>
+<!-- Add Employee -->
+<div id="modal-add-employee" data-modal class="fixed inset-0 z-[1000] bg-black/70 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity [&.open]:opacity-100 [&.open]:pointer-events-auto">
+  <form data-submit="employee-save" class="bg-bg2 border border-line2 rounded-2xl p-7 w-full max-w-[560px]">
+    <div class="font-display text-xl font-extrabold mb-5">New Employee</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Full Name</label><input name="full_name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="James Mwangi" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Role</label><input name="role" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="Sales Rep"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Email</label><input name="email" type="email" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="james@company.co.ke"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Phone</label><input name="phone" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="+254 700 000 000"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Department</label><select name="department" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"><option>Sales</option><option>Operations</option><option>Finance</option><option>HR</option><option>IT</option></select></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Monthly Salary (KES)</label><input name="salary" type="number" min="0" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="65000"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Status</label><select name="status" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"><option value="active">Active</option><option value="on_leave">On Leave</option><option value="inactive">Inactive</option></select></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Hire Date</label><input name="hire_date" type="date" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"></div>
+    </div>
+    <div class="flex gap-2.5 justify-end mt-5">
+      <button type="button" data-act="close-modal" data-target="modal-add-employee" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
+      <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Employee</button>
+    </div>
+  </form>
+</div>
+<!-- Add Inventory Item -->
+<div id="modal-add-inventory" data-modal class="fixed inset-0 z-[1000] bg-black/70 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity [&.open]:opacity-100 [&.open]:pointer-events-auto">
+  <form data-submit="inventory-save" class="bg-bg2 border border-line2 rounded-2xl p-7 w-full max-w-[520px]">
+    <div class="font-display text-xl font-extrabold mb-5">New Inventory Item</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-tx2 mb-1.5">Item Name</label><input name="name" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="POS Terminal" required></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">SKU</label><input name="sku" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="POS-TRM-002"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Unit Cost (KES)</label><input name="unit_cost" type="number" min="0" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent" placeholder="18500"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Quantity</label><input name="quantity" type="number" min="0" value="0" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"></div>
+      <div><label class="block text-xs font-semibold text-tx2 mb-1.5">Reorder At</label><input name="reorder_level" type="number" min="0" value="5" class="w-full bg-bg3 border border-line rounded-lg px-3 py-[9px] text-[13.5px] outline-none focus:border-accent"></div>
+    </div>
+    <p class="text-xs text-tx3">Low Stock = quantity at or below Reorder At. Out of Stock = quantity 0.</p>
+    <div class="flex gap-2.5 justify-end mt-5">
+      <button type="button" data-act="close-modal" data-target="modal-add-inventory" class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-bg3 text-tx2 border border-line">Cancel</button>
+      <button class="rounded-lg px-4 py-2 text-[13.5px] font-semibold bg-accent hover:bg-accent2 text-white">Save Item</button>
+    </div>
+  </form>
 </div>
 <!-- (more modals arrive with their modules) -->
