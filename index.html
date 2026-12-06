@@ -1,35 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS ERP — Enterprise Resource Platform</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = { theme: { extend: {
-    colors: {
-      bg:'var(--bg)', bg2:'var(--bg2)', bg3:'var(--bg3)', bg4:'var(--bg4)',
-      line:'var(--border)', line2:'var(--border2)',
-      tx:'var(--text)', tx2:'var(--text2)', tx3:'var(--text3)',
-      accent:'var(--accent)', accent2:'var(--accent2)', 'accent-glow':'var(--accent-glow)',
-      ok:'var(--green)', 'ok-bg':'var(--green-bg)', bad:'var(--red)', 'bad-bg':'var(--red-bg)',
-      warn:'var(--yellow)', 'warn-bg':'var(--yellow-bg)', violet:'var(--purple)', 'violet-bg':'var(--purple-bg)'
-    },
-    fontFamily: { sans:['Inter','sans-serif'], display:['"Plus Jakarta Sans"','sans-serif'], mono:['"JetBrains Mono"','monospace'] },
-    keyframes: { fadeIn:{ from:{opacity:0,transform:'translateY(6px)'}, to:{opacity:1,transform:'translateY(0)'} } },
-    animation: { 'fade-in':'fadeIn .2s ease-out' }
-  } } };
-</script>
-<style>
-  :root{--bg:#0a0c10;--bg2:#0f1318;--bg3:#161c24;--bg4:#1e2633;--border:#232d3d;--border2:#2a3649;--text:#e8edf5;--text2:#8fa3bc;--text3:#4d6280;--accent:#3b82f6;--accent2:#1d4ed8;--accent-glow:rgba(59,130,246,.15);--green:#10b981;--green-bg:rgba(16,185,129,.1);--red:#ef4444;--red-bg:rgba(239,68,68,.1);--yellow:#f59e0b;--yellow-bg:rgba(245,158,11,.1);--purple:#8b5cf6;--purple-bg:rgba(139,92,246,.1)}
-  html.light{--bg:#f0f4f8;--bg2:#fff;--bg3:#f8fafc;--bg4:#e2e8f0;--border:#dde3ec;--border2:#c8d3e0;--text:#0f172a;--text2:#475569;--text3:#94a3b8;--accent-glow:rgba(59,130,246,.08);--green-bg:rgba(16,185,129,.08);--red-bg:rgba(239,68,68,.08);--yellow-bg:rgba(245,158,11,.08);--purple-bg:rgba(139,92,246,.08)}
-  .icon{width:18px;height:18px;flex:none}
-  .icon-sm{width:16px;height:16px;flex:none}
-</style>
-<script>if(localStorage.getItem('nexus-theme')==='light')document.documentElement.classList.add('light')</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS ERP — Enterprise Resource Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+  <style>
+    :root{--bg:#0a0c10;--bg2:#0f1318;--bg3:#161c24;--bg4:#1e2633;--border:#232d3d;--border2:#2a3649;--text:#e8edf5;--text2:#8fa3bc;--text3:#4d6280;--accent:#3b82f6;--accent2:#1d4ed8;--accent-glow:rgba(59,130,246,.15);--green:#10b981;--green-bg:rgba(16,185,129,.1);--red:#ef4444;--red-bg:rgba(239,68,68,.1);--yellow:#f59e0b;--yellow-bg:rgba(245,158,11,.1);--purple:#8b5cf6;--purple-bg:rgba(139,92,246,.1)}
+    html.light{--bg:#f0f4f8;--bg2:#fff;--bg3:#f8fafc;--bg4:#e2e8f0;--border:#dde3ec;--border2:#c8d3e0;--text:#0f172a;--text2:#475569;--text3:#94a3b8;--accent-glow:rgba(59,130,246,.08);--green-bg:rgba(16,185,129,.08);--red-bg:rgba(239,68,68,.08);--yellow-bg:rgba(245,158,11,.08);--purple-bg:rgba(139,92,246,.08)}
+    .icon{width:18px;height:18px;flex:none}
+    .icon-sm{width:16px;height:16px;flex:none}
+  </style>
+  <script>if(localStorage.getItem('nexus-theme')==='light')document.documentElement.classList.add('light')</script>
 </head>
+
 <body class="bg-bg text-tx font-sans min-h-screen overflow-x-hidden">
 
 <!-- LOGIN -->
@@ -54,7 +40,7 @@
       <span>Welcome</span>
     </p>
   </form>
-</div>
+</div> 
 
 <div id="sidebar-overlay" data-act="toggle-sidebar" class="hidden fixed inset-0 bg-black/50 z-[99] md:hidden"></div>
 
