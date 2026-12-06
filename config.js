@@ -1,12 +1,16 @@
-// js/config.js
+// config.js
 // Single source of truth for environment + session state.
-// No secrets are committed here. Fill the values in your local copy only.
+// No secrets are committed here. Values come from .env / Vercel env vars.
 
 export const cfg = {
-  // Supabase — paste from Supabase Dashboard > Project Settings > API
-  // Leave empty to run in DEMO mode (no DB).
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  // From Vite env - set in .env.development locally, and in Vercel dashboard for prod
+  SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL || "https://eethpxzxjghwflfvdgmk.supabase.co",
+  SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_DnshtPsg2ghqCMZms2F7Jg_w2XGP0DE",
+
+  // Aliases - in case any file uses lowercase names
+  supabaseUrl: import.meta.env.VITE_SUPABASE_URL || "https://eethpxzxjghwflfvdgmk.supabase.co",
+  supabaseKey: import.meta.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_DnshtPsg2ghqCMZms2F7Jg_w2XGP0DE",
+  env: import.meta.env.VITE_ENV || 'production',
 
   // In-memory session. Set by core/session.js after login.
   // Never store the access token in this file.
@@ -28,3 +32,4 @@ export const LS = {
 // Demo mode flag — true when Supabase is not configured.
 // Demo data lives in each module (e.g. modules/leads.js), not here.
 export const isDemo = () => !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY;
+export const inDemoMode = () => isDemo();
